@@ -41,7 +41,7 @@ jobs:
             declare destination="$(awk -F  ' -> ' '{print $2}' <<< "${line}")"
             
             while true; do
-                mirror "${source}" "${destination}" "${MIRRORING_TOKEN}" || continue
+                env -u HTTPS_PROXY mirror "${source}" "${destination}" "${MIRRORING_TOKEN}" || continue
                 break
             done
         done < './mirroring-third-party.txt'
@@ -50,7 +50,7 @@ jobs:
         
         # gpg --batch --yes --passphrase '${{ secrets.PASS }}' --symmetric --cipher-algo 'AES256' --armor -o - < './forgejo.json'
         
-        python -B -u main.py
+        env -u HTTPS_PROXY python -B -u main.py
     - name: Update timestamp
       run: |
         git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
